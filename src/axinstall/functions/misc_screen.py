@@ -30,6 +30,7 @@ class MiscScreen(AxinstallScreen, Adw.Bin):
     swap_entry = Gtk.Template.Child()
     nvidia_switch = Gtk.Template.Child()
     sb_switch = Gtk.Template.Child()
+    sb_switch_row = Gtk.Template.Child()
 
     hostname = "axos"
     swap_value = 0
@@ -41,11 +42,16 @@ class MiscScreen(AxinstallScreen, Adw.Bin):
     MIN_SWAP_MB = 256
     MAX_SWAP_MB = 32768
 
+    SHOW_SECURE_BOOT_TOGGLE = False # Not implemented yet
+
     def __init__(self, window, application, **kwargs):
         super().__init__(**kwargs)
         self.window = window
 
         self.set_valid(True)
+        
+        if not self.SHOW_SECURE_BOOT_TOGGLE:
+            self.sb_switch_row.set_visible(False)
 
         self.swap_entry.connect("insert-text", self.on_swap_insert_text)
         self.swap_entry.connect("changed", self.on_swap_changed)

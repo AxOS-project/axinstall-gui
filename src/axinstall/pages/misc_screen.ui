@@ -45,7 +45,7 @@
                           </object>
                         </child>
                         <child>
-                          <object class="AdwActionRow">
+                          <object class="AdwActionRow" id="sb_switch_row">
                             <property name="activatable">false</property>
                             <property name="selectable">false</property>
                             <property name="title" translatable="true">Enable secure boot support</property>
